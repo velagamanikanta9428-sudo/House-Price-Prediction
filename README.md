@@ -64,3 +64,8 @@ The existing `requirements.txt` is an environment export and may contain platfor
 - `GET /` — renders the prediction form
 - `GET /get_locations/<city>` — returns locations for the selected city
 - `POST /predict` — calculates and renders the estimated property price
+
+
+##Author 
+Velaga Manikanta Sai
+
