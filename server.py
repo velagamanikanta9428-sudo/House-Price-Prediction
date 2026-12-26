@@ -1,22 +1,24 @@
 from flask import Flask, request, jsonify, render_template
 import pickle
 import json
-import numpy as np
+from pathlib import Path
 
 app = Flask(__name__)
+BASE_DIR = Path(__file__).resolve().parent
+MODEL_DIR = BASE_DIR / "model"
 
 # 1. Load the Artifacts
-with open('house_price_model.pickle', 'rb') as f:
+with open(MODEL_DIR / 'house_price_model.pickle', 'rb') as f:
     model = pickle.load(f)
 
-with open('model_columns.json', 'r') as f:
+with open(MODEL_DIR / 'model_columns.json', 'r') as f:
     model_columns = json.load(f)
 
-with open('location_stats.json', 'r') as f:
+with open(MODEL_DIR / 'location_stats.json', 'r') as f:
     location_stats = json.load(f)
 
 # Load locations for the dropdown
-with open('locations_by_city.json', 'r') as f:
+with open(MODEL_DIR / 'locations_by_city.json', 'r') as f:
     locations_by_city = json.load(f)
 
 

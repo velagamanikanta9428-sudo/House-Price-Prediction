@@ -171,6 +171,8 @@
     <script>
         const cities = {{ cities | tojson }};
         const initialLocations = {{ locations | tojson }};
+        const selectedCity = {{ input_city | default('Bangalore') | tojson }};
+        const selectedLocation = {{ input_location | default('') | tojson }};
         const citySelect = document.getElementById('city');
         const locationSelect = document.getElementById('location');
 
@@ -178,6 +180,9 @@
             const option = document.createElement('option');
             option.value = city;
             option.text = city;
+            if (city === selectedCity) {
+                option.selected = true;
+            }
             citySelect.appendChild(option);
         });
 
@@ -187,6 +192,9 @@
                 const option = document.createElement('option');
                 option.value = loc;
                 option.text = loc;
+                if (loc === selectedLocation) {
+                    option.selected = true;
+                }
                 locationSelect.appendChild(option);
             });
         }
