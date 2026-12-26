@@ -1,70 +1,66 @@
-🏠 House Price Prediction Web Application
+# House Price Prediction
 
-PythonFlaskMachine Learning
+A Flask web application that estimates residential property prices for Bangalore and Hyderabad using a trained Gradient Boosting machine-learning model.
 
- Project Overview
+## Features
 
-This project is a Machine Learning web application that predicts house prices in Bangalore and Hyderabad. 
+- City and location dropdowns loaded from project JSON data
+- Property area, BHK count, and resale status inputs
+- Luxury amenity selection with a 19-point luxury score
+- Estimated price returned in Indian rupees
+- Top three model feature contributions displayed after prediction
+- Bootstrap-based responsive interface
 
-The model uses a Gradient Boosting Regressor trained on cleaned real estate data, achieving an accuracy of 84.6%. It features a professional Flask web interface with dynamic location dropdowns and feature importance analysis.
+## Tech Stack
 
- Key Features
+- Python
+- Flask
+- Scikit-learn
+- Pandas
+- NumPy
+- HTML, CSS, Bootstrap, and JavaScript
 
-    High Accuracy: Focused on specific markets (Bangalore & Hyderabad) for precision.
-    Dynamic Dropdowns: Locations automatically update based on the selected city.
-    Feature Importance: Visual explanation of what drives the price (Area, Location, Luxury Score).
-    Luxury Score: Aggregates amenities into a single influential feature.
-    Professional UI: Modern Bootstrap 5 design.
+## Model
 
- Tech Stack
+The application loads `house_price_model.pickle` and uses `model_columns.json` to build the prediction input.
 
-    Backend: Python, Flask
-    Frontend: HTML5, CSS3, Bootstrap 5, JavaScript
-    Machine Learning: Scikit-Learn, Pandas, NumPy
-    Model: Gradient Boosting Regressor
+| Model | R² Score |
+| --- | ---: |
+| Linear Regression | 79.36% |
+| Gradient Boosting | 84.64% |
 
- How to Run Locally
+The model predicts using area, BHK count, resale status, luxury score, location value, and a Hyderabad/Bangalore city indicator.
 
-    Clone the repository:
+## Run Locally
 
-        git clone https://github.com/ritwikvins20/House-Price-Prediction.git
+```bash
+git clone https://github.com/velagamanikanta9428-sudo/House-Price-Prediction.git
+cd House-Price-Prediction
+python -m pip install flask numpy scikit-learn
+python server.py
+```
 
-    Navigate to the folder:
+Open `http://127.0.0.1:5000` in a browser.
 
-        cd House-Price-Prediction
+The existing `requirements.txt` is an environment export and may contain platform-specific package references. The minimum application dependencies for the commands above are Flask, NumPy, and Scikit-learn.
 
-    Install dependencies:
+## Project Structure
 
-        pip install -r requirements.txt
+| File | Purpose |
+| --- | --- |
+| `server.py` | Flask routes, feature engineering, prediction, and feature importance |
+| `templates/app.html` | Web interface and dynamic location controls |
+| `house_price_model.pickle` | Trained Gradient Boosting model |
+| `model_columns.json` | Ordered model input features |
+| `location_stats.json` | Encoded location values |
+| `locations_by_city.json` | Bangalore and Hyderabad location dropdown data |
+| `houses.csv` | Source property dataset |
+| `real_estate(final).ipynb` | Final data preparation and model training notebook |
+| `real_estate.ipynb` | Earlier real-estate analysis notebook |
+| `field_project.ipynb` | Field project notebook |
 
-    Run the Flask server:
+## API Routes
 
-        python server.py
-
-    Open your browser and go to http://127.0.0.1:5000.
-
- Project Structure
-
-    server.py: Flask backend to handle requests.
-    templates/app.html: Frontend user interface.
-    house_price_model.pickle: Trained ML model.
-    location_stats.json: Data for Location encoding.
-    Project.ipynb: Jupyter Notebook with data cleaning and training code.
-
- Model Performance
-
-    Model Used	R² Score
-    Linear Regression	78.3%
-    Random Forest	81.0%
-    Gradient Boosting	84.6%
-
- Authors
-
-    V.Ritwik
-    P.Pavan
-    V.Manikanta
-    D.Satish
-
-University Project Submission
-
-    https://github.com/ritwikvins20
+- `GET /` — renders the prediction form
+- `GET /get_locations/<city>` — returns locations for the selected city
+- `POST /predict` — calculates and renders the estimated property price
