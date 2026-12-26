@@ -66,7 +66,7 @@ The existing `requirements.txt` is an environment export and may contain platfor
 - `POST /predict` — calculates and renders the estimated property price
 
 
-##Author 
+## Author 
 
 
 Velaga Manikanta Sai
